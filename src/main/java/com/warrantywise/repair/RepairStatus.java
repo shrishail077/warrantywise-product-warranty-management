@@ -13,13 +13,13 @@ public enum RepairStatus {
     ASSIGNED,
     IN_REPAIR,
     REPAIRED,
-    COMPLETED;
+    CLOSED;
 
     private static final Map<RepairStatus, Set<RepairStatus>> ALLOWED_TRANSITIONS = Map.of(
             ASSIGNED, EnumSet.of(IN_REPAIR),
             IN_REPAIR, EnumSet.of(REPAIRED),
-            REPAIRED, EnumSet.of(COMPLETED),
-            COMPLETED, EnumSet.noneOf(RepairStatus.class)
+            REPAIRED, EnumSet.of(CLOSED),
+            CLOSED, EnumSet.noneOf(RepairStatus.class)
     );
 
     public boolean canTransitionTo(RepairStatus target) {
@@ -31,7 +31,7 @@ public enum RepairStatus {
             case ASSIGNED -> ClaimStatus.ASSIGNED;
             case IN_REPAIR -> ClaimStatus.IN_REPAIR;
             case REPAIRED -> ClaimStatus.REPAIRED;
-            case COMPLETED -> ClaimStatus.COMPLETED;
+            case CLOSED -> ClaimStatus.CLOSED;
         };
     }
 }

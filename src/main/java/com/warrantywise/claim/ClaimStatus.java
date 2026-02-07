@@ -9,26 +9,24 @@ import java.util.Set;
  */
 public enum ClaimStatus {
     SUBMITTED,
-    UNDER_REVIEW,
     APPROVED,
     REJECTED,
     ASSIGNED,
     IN_REPAIR,
     REPAIRED,
-    COMPLETED;
+    CLOSED;
 
     private static final Map<ClaimStatus, Set<ClaimStatus>> ALLOWED_TRANSITIONS = Map.of(
-            SUBMITTED, EnumSet.of(UNDER_REVIEW, APPROVED, REJECTED),
-            UNDER_REVIEW, EnumSet.of(APPROVED, REJECTED),
+            SUBMITTED, EnumSet.of(APPROVED, REJECTED),
             APPROVED, EnumSet.of(ASSIGNED),
             REJECTED, EnumSet.noneOf(ClaimStatus.class),
             ASSIGNED, EnumSet.of(IN_REPAIR),
             IN_REPAIR, EnumSet.of(REPAIRED),
-            REPAIRED, EnumSet.of(COMPLETED),
-            COMPLETED, EnumSet.noneOf(ClaimStatus.class)
+            REPAIRED, EnumSet.of(CLOSED),
+            CLOSED, EnumSet.noneOf(ClaimStatus.class)
     );
 
-    private static final Set<ClaimStatus> TERMINAL_STATUSES = EnumSet.of(REJECTED, COMPLETED);
+    private static final Set<ClaimStatus> TERMINAL_STATUSES = EnumSet.of(REJECTED, CLOSED);
 
     public boolean canTransitionTo(ClaimStatus target) {
         return target != null && ALLOWED_TRANSITIONS.getOrDefault(this, EnumSet.noneOf(ClaimStatus.class)).contains(target);

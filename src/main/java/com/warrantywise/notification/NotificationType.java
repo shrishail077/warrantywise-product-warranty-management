@@ -5,10 +5,9 @@ package com.warrantywise.notification;
  */
 public enum NotificationType {
     CLAIM_SUBMITTED,
-    CLAIM_UNDER_REVIEW,
     CLAIM_APPROVED,
     CLAIM_REJECTED,
     REPAIR_ASSIGNED,
     REPAIR_UPDATED,
-    REPAIR_COMPLETED
+    CLAIM_CLOSED
 }
