@@ -23,4 +23,8 @@ public interface ProductRegistrationRepository extends JpaRepository<ProductRegi
 
     @EntityGraph(attributePaths = {"product", "customer"})
     Page<ProductRegistration> findByCustomerId(UUID customerId, Pageable pageable);
+
+    @Override
+    @EntityGraph(attributePaths = {"product", "customer"})
+    Page<ProductRegistration> findAll(Pageable pageable);
 }
