@@ -2,6 +2,7 @@ package com.warrantywise.repair;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;
@@ -16,7 +17,15 @@ public interface ServiceCenterRepository extends JpaRepository<ServiceCenter, UU
 
     boolean existsByEmailIgnoreCase(String email);
 
+    @EntityGraph(attributePaths = {"userAccount"})
+    Optional<ServiceCenter> findWithUserById(UUID id);
+
     Optional<ServiceCenter> findByUserAccountId(UUID userId);
 
+    @EntityGraph(attributePaths = {"userAccount"})
     Page<ServiceCenter> findByActiveTrue(Pageable pageable);
+
+    @Override
+    @EntityGraph(attributePaths = {"userAccount"})
+    Page<ServiceCenter> findAll(Pageable pageable);
 }
