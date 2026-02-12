@@ -3,6 +3,8 @@ package com.warrantywise.notification;
 import com.warrantywise.notification.dto.NotificationResponse;
 import org.springframework.stereotype.Component;
 
+import java.util.UUID;
+
 /**
  * Maps {@link Notification} entities to API response DTOs.
  */
